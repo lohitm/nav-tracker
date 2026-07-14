@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAV Passbook</title>
+  <link rel="preconnect" href="https://api.mfapi.in" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <div class="brand-text">
+          <h1>NAV Passbook</h1>
+          <p class="brand-sub">Mutual fund ledger &amp; daily NAV tracker</p>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Views">
+        <button class="tab" data-view="dashboard" aria-current="page">Dashboard</button>
+        <button class="tab" data-view="passbook">Passbook</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <!-- ============ DASHBOARD VIEW ============ -->
+    <section id="view-dashboard" class="view" aria-label="Dashboard">
+      <div class="view-head">
+        <h2 class="ledger-title">Pinned Funds</h2>
+        <div class="range-control" role="group" aria-label="Chart history range">
+          <label for="range-days" class="range-label">History</label>
+          <div class="chips" id="range-chips">
+            <button class="chip" data-days="10">10D</button>
+            <button class="chip" data-days="30">30D</button>
+            <button class="chip" data-days="90">90D</button>
+            <button class="chip" data-days="365">1Y</button>
+          </div>
+          <input id="range-days" class="range-input mono" type="number" min="2" max="3650"
+                 inputmode="numeric" aria-label="Number of days of history" />
+          <span class="range-unit">days</span>
+        </div>
+      </div>
+
+      <div id="dashboard-grid" class="dashboard-grid" aria-live="polite"></div>
+
+      <div id="dashboard-empty" class="empty-state" hidden>
+        <p class="empty-lead">No funds pinned yet.</p>
+        <p>Head to the <button class="link-btn" data-view="passbook">Passbook</button>
+           to search for funds and pin up to six to your dashboard.</p>
+      </div>
+    </section>
+
+    <!-- ============ PASSBOOK VIEW ============ -->
+    <section id="view-passbook" class="view" aria-label="Passbook" hidden>
+      <div class="view-head">
+        <h2 class="ledger-title">Fund Ledger</h2>
+        <button id="refresh-all" class="btn btn-ghost" type="button">
+          <span class="btn-ic" aria-hidden="true">⟳</span> Refresh all
+        </button>
+      </div>
+
+      <div class="search-wrap">
+        <input id="search-input" class="search-input" type="search"
+               placeholder="Search funds by name or scheme code…"
+               autocomplete="off" aria-label="Search funds" aria-controls="search-results" />
+        <div id="search-status" class="search-status" aria-live="polite"></div>
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+
+      <div id="watchlist-wrap" class="ledger-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th class="col-pin" scope="col"><span class="sr-only">Pin</span></th>
+              <th class="col-fund" scope="col">Fund</th>
+              <th class="col-nav" scope="col">NAV</th>
+              <th class="col-chg" scope="col">Day</th>
+              <th class="col-num" scope="col">Units</th>
+              <th class="col-num" scope="col">Invested</th>
+              <th class="col-num" scope="col">Value</th>
+              <th class="col-num" scope="col">Gain/Loss</th>
+              <th class="col-act" scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="watchlist-body"></tbody>
+          <tfoot id="watchlist-foot"></tfoot>
+        </table>
+      </div>
+
+      <div id="passbook-empty" class="empty-state" hidden>
+        <p class="empty-lead">Your ledger is empty.</p>
+        <p>Use the search box above to find a mutual fund and add it to your watchlist.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>Data from <a href="https://www.mfapi.in" target="_blank" rel="noopener">mfapi.in</a>
+       (mirrors AMFI). NAVs are end-of-day. Not investment advice.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
